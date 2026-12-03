@@ -1,0 +1,114 @@
+/*
+ * Design tokens
+ * ------------------------------------------------------------------
+ * Layer 1 — Primitives: raw values. Never used directly in components.
+ * Layer 2 — Semantics:  purposeful roles that point at primitives.
+ *                       Components only ever use these, as Tailwind
+ *                       utilities generated from the @theme block below.
+ *
+ * To restyle the site, change semantics → primitives mappings here.
+ * To add dark mode later, re-map the semantic layer under a
+ * [data-theme="dark"] selector; no component changes needed.
+ */
+
+:root {
+  /* ---------- Primitives: color ---------- */
+  --cyan-50: #ecfaff;
+  --cyan-100: #d2f2fd;
+  --cyan-300: #8adcf6;
+  --cyan-500: #47c7f0; /* brand */
+  --cyan-700: #1a8db3;
+
+  --violet-50: #f3edff;
+  --violet-100: #e4d6ff;
+  --violet-300: #b38bff;
+  --violet-500: #722bff; /* brand */
+  --violet-700: #5414d6;
+
+  --neutral-0: #ffffff;
+  --neutral-50: #f8f9fa;
+  --neutral-100: #f1f3f5;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-900: #111827;
+  --neutral-950: #0a0d14;
+
+  --red-500: #dc2626;
+  --red-50: #fef2f2;
+  --green-600: #16a34a;
+  --green-50: #f0fdf4;
+
+  /* Type scale: Tailwind's default text-xs … text-7xl (rem-based, ~1.25 ratio). */
+
+  /* ---------- Primitives: radius ---------- */
+  --radius-1: 0.25rem;
+  --radius-2: 0.5rem;
+  --radius-3: 0.75rem;
+  --radius-4: 1rem;
+  --radius-full: 9999px;
+
+  /* ---------- Semantics: layout ---------- */
+  --content-max: 80rem; /* page container */
+  --prose-max: 46rem; /* readable line length */
+  --gutter: 1.5rem;
+  --header-h: 4.5rem;
+}
+
+/*
+ * Semantic tokens live in @theme so Tailwind turns each one into a
+ * utility: bg-bg, text-fg-muted, border-border, bg-accent, rounded-card...
+ * Default Tailwind colors are cleared, so only these roles exist.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* ---------- Semantics: surfaces ---------- */
+  --color-bg: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-50);
+  --color-bg-muted: var(--neutral-100);
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+
+  /* ---------- Semantics: text ---------- */
+  --color-fg: var(--neutral-900);
+  --color-fg-muted: var(--neutral-600);
+  --color-fg-subtle: var(--neutral-500);
+  --color-fg-on-accent: var(--neutral-0);
+
+  /* ---------- Semantics: borders ---------- */
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+
+  /* ---------- Semantics: brand / interactive ---------- */
+  --color-accent: var(--cyan-500);
+  --color-accent-strong: var(--cyan-700);
+  --color-accent-soft: var(--cyan-50);
+  --color-accent-2: var(--violet-500);
+  --color-accent-2-soft: var(--violet-50);
+  --color-action: var(--neutral-900);
+  --color-action-hover: var(--neutral-700);
+  --color-focus: var(--violet-500);
+
+  /* ---------- Semantics: status ---------- */
+  --color-success: var(--green-600);
+  --color-success-soft: var(--green-50);
+  --color-danger: var(--red-500);
+  --color-danger-soft: var(--red-50);
+
+  /* ---------- Semantics: radius ---------- */
+  --radius-control: var(--radius-2);
+  --radius-card: var(--radius-3);
+  --radius-media: var(--radius-3);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+  }
+}

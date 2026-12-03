@@ -33,7 +33,8 @@ export async function Figure({
         width={width}
         height={height}
         sizes={sizes}
-        unoptimized={src.endsWith(".gif")}
+        // Animated files are served as-is so they keep animating
+        unoptimized={/\.(gif|webp)$/.test(src)}
         className="h-auto w-full rounded-media"
       />
       {caption && <figcaption className="text-sm text-fg-subtle">{caption}</figcaption>}
@@ -51,7 +52,7 @@ export function Video({ src, label, className }: { src: string; label: string; c
       loop
       muted
       playsInline
-      className={cn("mx-auto w-full max-w-lg rounded-media", className)}
+      className={cn("mx-auto w-full max-w-sm rounded-media", className)}
     />
   );
 }

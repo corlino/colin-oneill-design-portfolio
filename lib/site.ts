@@ -1,6 +1,6 @@
 export const site = {
   name: "Colin O'Neill",
-  url: "https://colin-design.vercel.app",
+  url: "https://colinoneill.design",
   title: "Colin O'Neill — Product & UX/UI Designer",
   description:
     "UX/UI/Product Designer creating meaningful digital experiences through thoughtful design and user-centered research.",

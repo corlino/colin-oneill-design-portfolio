@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   // Pin the project root (a stray lockfile in the home folder confuses detection)
   turbopack: { root: import.meta.dirname },
+  // Case studies read image sizes from public/ at build time only (pages are
+  // fully prerendered), so keep public/ out of the server function bundle.
+  // Without this, the function exceeds Vercel's 250 MB limit.
+  outputFileTracingExcludes: { "/**": ["./public/**"] },
   async redirects() {
     return Object.entries(legacyRedirects).map(([from, to]) => ({
       source: `/projects/${from}`,

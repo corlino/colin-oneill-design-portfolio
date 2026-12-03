@@ -1,14 +1,24 @@
-import { ButtonLink } from "@/components/ui/Button";
+
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-      <p className="text-6xl font-light">404</p>
-      <h1 className="mt-4 text-2xl text-fg-muted">Page not found</h1>
-      <p className="mt-4 max-w-md text-fg-subtle">The page you’re looking for doesn’t exist or has moved.</p>
-      <ButtonLink href="/" size="lg" className="mt-10">
-        ← Back to home
-      </ButtonLink>
+    <div className="min-h-screen bg-white flex items-center justify-center px-6">
+      <div className="text-center">
+        <h1 className="text-6xl font-light text-gray-900 mb-4">404</h1>
+        <h2 className="text-2xl font-light text-gray-600 mb-8">Page Not Found</h2>
+        <p className="text-gray-500 mb-12 max-w-md mx-auto">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <Button asChild size="lg" className="bg-gray-900 hover:bg-gray-800">
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Home
+          </Link>
+        </Button>
+      </div>
     </div>
-  );
+  )
 }

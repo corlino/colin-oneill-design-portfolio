@@ -1,34 +1,32 @@
+import type React from "react";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Albert_Sans } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
-import { site } from "@/lib/site";
-import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
+import "./globals.css";
+import ProtectedLayout from "./protectedlayout";
+
+// Load Albert Sans
 const albertSans = Albert_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-albert-sans",
+    subsets: ["latin"],
+    weight: ["300", "400", "500", "700"], // adjust weights as needed
+    display: "swap",
+    variable: "--font-albert-sans", // exposes as CSS variable
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s — ${site.name}` },
-  description: site.description,
+    title: "Colin's Portfolio",
+    description:
+        "UX/UI/Product Designer creating meaningful digital experiences through thoughtful design and user-centered research.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en" className={albertSans.variable}>
-      <body className="flex min-h-dvh flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <Analytics />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="en" className={`${albertSans.variable} scroll-smooth`}>
+            <body className="font-sans">
+                <ProtectedLayout>{children}</ProtectedLayout>
+                <Analytics />
+            </body>
+        </html>
+    );
 }

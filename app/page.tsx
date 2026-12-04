@@ -52,6 +52,18 @@ const projects = [
         company: "Fraser Health Authority",
     },
 
+    {
+        id: "samplecasestudy",          // layout experiment: new case study structure
+        isStatic: true,
+        title: "ED Wait Times (New Layout Sample)",
+        description:
+            "Experimental case study layout: summary first, then decisions and impact.",
+        image: "/edwttn.png?height=400&width=600",
+        tags: ["Figma", "Web Design", "Case Study Layout"],
+        year: "2025",
+        company: "Fraser Health Authority",
+    },
+
 
 
     //  {

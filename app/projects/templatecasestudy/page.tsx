@@ -99,7 +99,7 @@ const caseStudy: CaseStudy = {
     differently: "",             // what you'd do differently
 
     /* ================= OTHER CASE STUDIES (bottom of page) ================= */
-    related: [                   // e.g. { title: "Pleach App", href: "/projects/pleachproject", image: "/pleachtn.png" }
+    related: [                   // e.g. { title: "Pocket Watch", href: "/projects/pocketwatchproject", image: "/pocketwatchtn.png" }
         { title: "", href: "", image: "" },
         { title: "", href: "", image: "" },
     ],

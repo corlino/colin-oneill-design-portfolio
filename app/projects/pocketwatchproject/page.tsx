@@ -1,506 +1,210 @@
 "use client"
 
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowUp, ArrowUpRight } from "lucide-react"
+import { CaseStudyLayout, type CaseStudy } from "@/components/CaseStudyLayout"
+import { ZoomableImage } from "@/components/ZoomableImage"
 
-export default function PocketWatchProject() {
-    return (
-        <div className="bg-white min-h-screen">
+/*
+ * POCKET WATCH case study, written from the "Pocket Watch: Case Study" doc
+ * and laid out with the shared case study template
+ * (the old page is archived at archive/old-layouts/pocketwatchproject/page.tsx).
+ * Image slots with an empty src show as dashed "Add image" boxes: they are the
+ * screenshots of the built app the doc calls for. Add the files to
+ * /public/pocketwatchproject/, fill in src/width/height, then set draft: false.
+ */
 
-            <div className="fixed inset-0 z-50 pointer-events-none">
-                <Image
-                    src="/texture4.png"
-                    alt="Subtle texture overlay"
-                    fill
-                    className="object-cover opacity-5"
-                    priority
-                />
+const caseStudy: CaseStudy = {
+    draft: false,                 // set to false once the built-app screenshots are added
+
+    /* ================= SUMMARY ================= */
+    company: "Personal Project",
+    year: "2026",
+    title: "Pocket Watch",
+    problem: "My bank app showed a balance and a list of charges, but not where my money went or whether I was saving enough.",
+    result: "A personal finance app I designed and shipped solo, which cut my monthly money review from about 2 hours to 5 minutes.",
+    role: "Product Designer and builder",
+    timeline: "Concept Dec 2025 – Jan 2026; built and tested in about two weeks, Nov 2026",
+    team: "Solo, with an AI assistant for research and docs, and Claude Code for development",
+    tools: "Figma, Claude Code, Next.js, Supabase, Vercel",
+    summaryLinks: [
+        { label: "Pocket Watch demo", href: "https://pocket-watch-demo.vercel.app/home" },
+    ],
+    hero: {
+        src: "/pocketwatchproject/pocketwatchHeroImage.png",
+        alt: "Pocket Watch mobile app screens",
+        width: 4320,
+        height: 1200,
+    },
+
+    /* ================= 01 · PROBLEM & CONTEXT ================= */
+    context: (
+        <>
+            <span className="block mb-4">
+                Pocket Watch is a mobile app for people who are financially stable but unsure where their money goes.
+                For years I had a loose sense of my own finances. As they grew more complex, with more bills and recurring
+                payments, that vagueness turned into anxiety about whether I was saving enough. Getting real answers from
+                my bank app meant hours of sorting by hand.
+            </span>
+            <span className="block">
+                I’m not alone. Money is the top source of stress for 43% of Canadians (<a href="https://www.fpcanada.ca/2026-financial-stress-index" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-gray-900">FP Canada, 2026</a>), and 77% of US adults
+                call the cost of living a significant source of stress (<a href="https://www.apa.org/pubs/reports/stress-in-america/2026" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-gray-900">APA, 2026</a>
+). The app is for people who aren’t in crisis
+                and don’t need debt or investment tools. We’ve tried spreadsheets or budgeting apps and quit because of the
+                effort, and they read trends faster from a chart than from a list of charges.
+            </span>
+        </>
+    ),
+    userProblem: "Bank apps show a balance and a list of charges, but not categories, patterns over time or savings rate. Calculating expenses and income takes hours of manual sorting.",
+    businessGoal: "Fill the gaps that bank apps are missing: show savings, recurring transactions, income and expenses clearly enough to show users how much they are saving in a month in seconds.",
+    constraint: "A solo designer with no engineering team, building with no bank sign-in, on basic tier infrastructure.",
+
+    /* ================= 02 · MY ROLE ================= */
+    owned: [
+        "Every product decision, from problem framing to the final build",
+        "What my bank app lacked, and who the app is for",
+        "Layout, hierarchy and the core screens in Figma",
+        "Revising the PRD, architecture, style guide and component specs until they matched my vision",
+        "Approving the build plan, checking code against the specs, and every fix from testing",
+    ],
+    collaborated: [
+        "An AI assistant sharpened the problem wording, and drafted the PRD, technical architecture, style guide and component specs based on well-defined guardrails",
+        "Claude Code wrote the build plan, generated the code, helped debug and reviewed edge cases",
+    ],
+
+    /* ================= 03 · PROCESS ================= */
+    methods: [
+        { method: "Bank app audit", why: "Pin down what my everyday tool couldn’t show: categories, patterns over time and savings rate" },
+        { method: "Secondary research", why: "Read articles to understand the current state of how young people view finances and speak with users to validate whether money anxiety is a modern problem experienced by others" },
+        { method: "IA & wireframes", why: "Map the information architecture, then design the core screens in Figma" },
+        { method: "Specs before code", why: "A PRD, architecture doc, style guide and component specs gave Claude Code full context, keeping its output accurate and consistent" },
+        { method: "Build, test, refine", why: "Test with months of sample transactions, then my own day-to-day use" },
+    ],
+    keyInsight: "the anxiety comes from not knowing. People quit trackers because of the effort, so logging must take seconds, and the app should fill the gaps of bank apps, not imitate them.",
+ 
+
+    /* ================= 04 · KEY DECISIONS & TRADEOFFS ================= */
+    decisions: [
+        {
+            chose: "Lead with monthly net cash flow and savings rate, with income and expenses beneath: the gaps my bank app leaves.",
+            rejected: "The “My Current Balance” headline from my Figma concept. After using the app I never looked at it, because my bank app already shows it.",
+            why: "It duplicated the bank app and pulled attention to a number that rises and falls with paydays. Tradeoff: Pocket Watch is a companion to my bank app, not a replacement.",
+        },
+        {
+            chose: "Manual entry and simple math: log each purchase and pick its category, and the app adds everything up in real time, like a calculator.",
+            rejected: "A bank connection with automatic import.",
+            why: "It would have added a bank sign-in and linked accounts, and the point was to keep the app simple. Tradeoff: manual entry is effort, so Add Transaction is a single bottom sheet that takes about 10 seconds.",
+        },
+    ],
+
+    /* ================= 05 · SOLUTION ================= */
+
+
+    solutionImages: [            // Evolution: wireframe → high fidelity → prototype (third: true = three in one row)
+        {
+            src: "/pocketwatchproject/wireframes.png",
+            alt: "Pocket Watch wireframes of the core screens",
+            width: 2654,
+            height: 3584,
+            third: true,
+            caption: (
+                <>
+                    <strong className="text-gray-700">01 Wireframes.</strong> Mapping the core screens and{" "}
+                    <ZoomableImage
+                        src="/pocketwatchproject/pwinfoarch.png"
+                        alt="Pocket Watch information architecture"
+                        width={2388}
+                        height={8192}
+                        trigger="information architecture"
+                        whiteBackground
+                        triggerClassName="inline cursor-zoom-in text-gray-700 underline underline-offset-4 hover:text-gray-900"
+                    />.
+                </>
+            ),
+        },
+        {
+            src: "/pocketwatchproject/mainpages.png",
+            alt: "Pocket Watch high-fidelity Figma designs",
+            width: 2633,
+            height: 3413,
+            third: true,
+            caption: <><strong className="text-gray-700">02 High fidelity.</strong> The core screens designed in Figma.</>,
+        },
+        {
+            src: "/pocketwatchproject/pwprototype.png",
+            alt: "Nine screens of the built Pocket Watch app with demo data: Home, Analytics, Budget, Profile, Add Transaction and more",
+            width: 970,
+            height: 2004,
+            third: true,
+            caption: (
+                <>
+                    <strong className="text-gray-700">03 Prototype.</strong> The working app, built from the specs.{" "}
+                    <a href="https://pocket-watch-demo.vercel.app/home" target="_blank" rel="noopener noreferrer" className="text-gray-700 underline underline-offset-4 hover:text-gray-900">Try the demo</a>
+                </>
+            ),
+        },
+    ],
+    solutionNote: (
+        <>
+            <p className="mb-6">
+                <strong className="text-gray-900">How it was built.</strong>{" "}
+                Claude Code built the working app from my specs in a few hours: a mobile web app on Next.js and Supabase,
+                hosted on Vercel. I approved its build plan and checked the code against the architecture and specs, then
+                spent about two weeks testing it with months of sample transactions and my own day-to-day use.
+            </p>
+            <p>
+                <strong className="text-gray-900">The documents behind it.</strong>{" "}
+                Before any code, I wrote four documents with an AI assistant and revised them until they matched my vision:
+                a PRD for what to build and why, a technical architecture document for how the system fits together, a style
+                guide for color, type and spacing, and component specs for every card, chart and row. Together they were
+                Claude Code’s build contract, which is why the built app matches the design.
+            </p>
+        </>
+    ),
+    documents: [
+        { label: "Product Requirements Document", href: "/pocketwatchproject/docs/PocketWatch-PRD.pdf", meta: "PRD · PDF, 30 pages" },
+        { label: "Technical Architecture Document", href: "/pocketwatchproject/docs/PocketWatch-Technical-Architecture.pdf", meta: "TAD · PDF, 25 pages" },
+        { label: "UI Component Specifications", href: "/pocketwatchproject/docs/PocketWatch-Component-Specs.pdf", meta: "Component specs · PDF, 63 pages" },
+        { label: "Design System & Style Guide", href: "/pocketwatchproject/docs/PocketWatch-Style-Guide.pdf", meta: "Style guide · PDF, 44 pages" },
+    ],
+
+    /* ================= 06 · OUTCOMES & IMPACT ================= */
+    outcomes: [
+        { value: "2 hrs → 5 min", label: "Monthly money review, from hours of sorting to a quick check" },
+        { value: "~10 sec", label: "To log a purchase; income, expenses and savings update instantly" },
+        { value: "2 weeks", label: "From specs to a working app, with the build of the first MVP taking only a few hours" },
+    ],
+    outcomesNote: (
+        <>
+            <div className="mb-3">
+                <strong className="text-gray-700">What testing and daily use changed.</strong>
+                <ul className="mt-2 ml-5 list-disc space-y-1">
+                    <li>Supabase’s free tier has no automatic backups, so I added a manual backup that saves to my phone and restores by overwriting.</li>
+                    <li>The amount field’s auto-focus pushed the form behind the keyboard, so the sheet now slides up fully visible.</li>
+                    <li>
+                        The balance headline went unused, which led to{" "}
+                        <a href="#decision-1" className="text-gray-700 underline underline-offset-4 hover:text-gray-900">Decision 01</a>.
+                    </li>
+                </ul>
             </div>
-
-            {/* Navigation */}
-            <nav className="sticky top-0 left-0 right-0 z-40 px-8 relative backdrop-blur-md border-b border-gray-100">
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/60 to-white/40" />
-
-                <div className="relative max-w-8xl mx-auto py-3">
-                    <div className="flex items-center justify-between">
-                        <Link
-                            href="/"
-                            className="flex items-center space-x-3 transform transition-transform duration-200 hover:scale-110"
-                        >
-                            <div className="w-16 h-16 rounded-full overflow-hidden">
-                                <Image
-                                    src="/Logo.png?height=32&width=32"
-                                    alt="Logo"
-                                    width={32}
-                                    height={32}
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                            <span className="text-xl font-medium text-gray-900">
-                                Colin O&apos;Neill
-              </span>
-                        </Link>
-
-                        <Link
-                            href="/projects/pocketwatchproject"
-                            className="inline-flex items-center text-xl font-medium text-gray-600 hover:text-gray-900 transform hover:scale-110 transition-transform duration-200 px-3 py-2 rounded-md"
-                        >
-                            <ArrowUp className="h-4 w-4" />
-                            <span className="ml-2 hidden md:inline">Back to Top</span>
-                        </Link>
-                    </div>
-                </div>
-            </nav>
-
-            {/* FULL-WIDTH HERO IMAGE */}
-            <div className="w-full top-0 left-0 right-0 mb-16">
-                <Image
-                    src="/pocketwatchproject/pocketwatchHeroImage.png"
-                    alt="Hero Image"
-                    width={1440}
-                    height={542}
-                    className="w-full h-auto object-cover"
-                />
-            </div>
-
-            <div className="max-w-8xl mx-auto px-8 pb-20">
-
-                {/* Header */}
-                <div className="text-gray-500 text-lg mb-4">
-                    Personal Project • 2026
-        </div>
-
-                <h1 className="text-4xl md:text-5xl font-semibold mb-6">
-                    Pocket Watch Mobile App
-        </h1>
-
-                <p className="text-xl text-gray-700 mb-10 max-w-3xl">
-                    <strong>A mobile app concept designed to improve management and tracking of finances.</strong>
-        </p>
-
-                <div className="text-gray-700 text-lg space-y-1 mb-16">
-                    <p><strong>Duration:</strong> December – January</p>
-                    <p><strong>Role:</strong> Product Designer</p>
-                    <p><strong>Tools:</strong> Figma</p>
-                </div>
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-                {/* Overview */}
-                <section className="mb-16">
-                    <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">EXECUTIVE SUMMARY</h2>
-                    <h3 className="text-3xl font-medium mb-6">
-                        Simple Fin-tech Solution
-            </h3>
-                    <p className="text-lg text-gray-700">
-                        Pocket Watch is a concept mobile finance app designed to help people better understand their spending, budgets, and subscriptions in one place. I created this project as a product design case study to explore how financial data can be simplified without losing meaning. The work covers problem definition, competitive research, ideation, and high-fidelity designs.
-          </p>
-
-                    <div className="mt-10">
-
-                        <div className="grid md:grid-cols-5 gap-4">
-                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                                <div className="text-xs font-semibold tracking-wider text-gray-500 mb-2">01</div>
-                                <h5 className="text-base font-medium text-gray-900 mb-2">Define the problem</h5>
-                                <p className="text-sm text-gray-700">
-                                    Framed the core challenge around helping users understand their spending patterns and recurring expenses without dashboard overload.
-                                </p>
-                            </div>
-
-                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                                <div className="text-xs font-semibold tracking-wider text-gray-500 mb-2">02</div>
-                                <h5 className="text-base font-medium text-gray-900 mb-2">Review competitors</h5>
-                                <p className="text-sm text-gray-700">
-                                    Audited Mint, YNAB, and Wally to compare hierarchy, budgeting features, and UI design patterns.
-                                </p>
-                            </div>
-
-                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                                <div className="text-xs font-semibold tracking-wider text-gray-500 mb-2">03</div>
-                                <h5 className="text-base font-medium text-gray-900 mb-2">Map and structure</h5>
-                                <p className="text-sm text-gray-700">
-                                    Planned out the user journey and put together wireframes to inform a simple and clear navigation through all of the app's features.
-                                </p>
-                            </div>
-
-                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                                <div className="text-xs font-semibold tracking-wider text-gray-500 mb-2">04</div>
-                                <h5 className="text-base font-medium text-gray-900 mb-2">Design System</h5>
-                                <p className="text-sm text-gray-700">
-                                    Developed foundational design system to support consistency and scalability of the application.
-                                </p>
-                            </div>
-
-                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-                                <div className="text-xs font-semibold tracking-wider text-gray-500 mb-2">05</div>
-                                <h5 className="text-base font-medium text-gray-900 mb-2">Design the interface</h5>
-                                <p className="text-sm text-gray-700">
-                                    Translated the structure into polished screens with a consistent visual design system and clear application goals.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-
-
-                {/* Problem */}
-
-            <section className="mb-16">
-                    <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">PROBLEM SPACE</h2>
-                    <h3 className="text-3xl font-medium mb-6">
-                    Keeping track of personal finances is harder than it should be
-            </h3>
-                    <p className="text-lg text-gray-700">
-                    I’ve personally struggled with staying aware of recurring expenses and understanding where my money was going month to month. Many finance apps try to do everything at once, which often results in cluttered dashboards and confusing experiences that make users disengage instead of feel in control.
-          </p>
-                </section>
-
-
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-                {/* Research */}
-                <section className="mb-16 grid md:grid-cols-2 gap-8">
-                    <div>
-
-                    <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">COMPETITOR ANALYSIS</h2>
-                    <h3 className="text-3xl font-medium mb-6">
-                    Reviewing existing market solutions
-          </h3>
-
-                        <p className="text-lg text-gray-700 max-w-3xl">
-                            I reviewed several existing finance apps, including <strong>Mint, YNAB (You Need A Budget), and Wally</strong>. The goal was to see how these products present financial information, structure dashboards, and support budgeting behaviors. This process helped me identify component similarities and information hierarchy which shaped the direction of my design.
-          </p>
-
-                        <ul className="text-lg text-gray-700 list-disc ml-5 mt-2 space-y-2 mb-10 max-w-3xl">
-                            <li>Mint automatically connects to thousands of banks to pull and categorize transactions, provides bill reminders, credit score monitoring, and gives a broad overview of financial health.</li>
-                            <li>Wally combines automatic syncing with customizable budgets, multi-currency support, and receipt scanning to help users track spending and goals with flexibility and real-time insight.</li>
-                            <li>YNAB centers around proactive, zero-based budgeting that encourages users to assign every dollar a job and teaches disciplined spending through its philosophy and educational resources.</li>
-                            <li>Mint and YNAB are largely focused on automation and broad financial visibility and Wally blends automated tracking with goal-oriented tools.</li>
-
-                        </ul>
-
-                        </div>
-
-                    <Image
-                        src="/pocketwatchproject/competitors.png"
-                        alt="Research sketches"
-                        width={1400}
-                        height={900}
-                        className="rounded-lg mb-6 shadow-base"
-                    />
-                    
-                </section>
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-
-                {/* I&P */}
-                <section className="mb-16">
-
-                    <div className="grid md:grid-cols-2 gap-8 mb-8">
-
-                        <Image
-                            src="/pocketwatchproject/wireframes.png"
-                            alt="Research sketches"
-                            width={1400}
-                            height={900}
-                            className="rounded-lg mb-6"
-                        />
-
-                        <div className="text-gray-700 leading-relaxed space-y-3">
-
-                        <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">IDEATION & PLANNING</h2>
-                        <h3 className="text-3xl font-medium mb-6">
-                            User flow and wireframes
-          </h3>
-
-                        <ul className="text-lg text-gray-700 list-disc ml-5 space-y-2 mb-10 max-w-3xl">
-                            <li>Created initial user flow to plan out the different screens and interactions.</li>
-                            <li>Designed wireframes for layout reference.</li>
-                        </ul>
-
-                            <div className="mt-4">
-
-                                <Image
-                                    src="/pocketwatchproject/informationarchitecture.png"
-                                    alt="User flow map"
-                                    width={1400}
-                                    height={900}
-                                    className="w-full rounded-lg object-cover mt-10"
-                                />
-       </div>
-                    </div>
-
-                    
-                </div>
-
-                </section>
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-                {/* Design System */}
-                <section className="mb-16">
-
-                    {/* Section Intro */}
-                    <div className="mb-16 space-y-6">
-
-                        <h2 className="text-sm font-semibold tracking-widest text-gray-500 mb-4">
-                            DESIGN SYSTEM
-                        </h2>
-
-                        <h3 className="text-4xl font-semibold leading-tight mb-6">
-                            Creating a scalable visual foundation
-                        </h3>
-
-                        <p className="text-lg text-gray-700 leading-relaxed">
-                            I built a lightweight system to keep the financial experience consistent across dashboards, charts, and transaction flows. The foundation combines a tokenized palette, a disciplined type scale, and predictable spacing rules so future features can be added without redesigning the core UI language.
-                        </p>
-
-        
-
-                    </div>
-
-
-
-                    {/* Primitives */}
-                    <div className="grid md:grid-cols-2 gap-16 items-start mb-8">
-
-                        <div className="space-y-6">
-                            <h4 className="text-2xl font-semibold">
-                                Primitives
-        </h4>
-
-                            <p className="text-lg text-gray-700 leading-relaxed">
-                                Primitives define the foundational design tokens used throughout the interface.
-                                These include raw values for color, typography, spacing, and radius that ensure
-                                visual consistency before semantic meaning is applied.
-        </p>
-
-                            <ul className="text-lg text-gray-700 list-disc ml-5 space-y-2">
-                                <li>Color ramps across teal, blue, purple, orange, and neutral scales.</li>
-                                <li>Spacing primitives built on a 4px grid for layout, padding, and gaps.</li>
-                                <li>Typography primitives including the primary font, weights, and size scale.</li>
-                                <li>Radius primitives that standardize rounding across cards, charts, and controls.</li>
-                            </ul>
-                        </div>
-
-                        <Image
-                            src="/pocketwatchproject/primitives.png"
-                            alt="Primitives Library"
-                            width={1400}
-                            height={900}
-                            className="rounded-xl"
-                        />
-
-                    </div>
-
-                    {/* Semantics */}
-                    <div className="grid md:grid-cols-2 gap-16 items-start mb-8">
-
-                        <div className="space-y-6">
-                            <h4 className="text-2xl font-semibold">
-                                Semantic Tokens
-        </h4>
-
-                            <p className="text-lg text-gray-700 leading-relaxed">
-                                Semantic tokens map primitive values to purposeful UI roles.
-                                This abstraction layer allows components to stay consistent even
-                                if the underlying primitives evolve.
-        </p>
-
-                            <ul className="text-lg text-gray-700 list-disc ml-5 space-y-2">
-                                <li>Role-based color assignments for backgrounds, cards, buttons, and charts.</li>
-                                <li>Text semantics defining primary, secondary, and status-based messaging.</li>
-                                <li>Layout semantics connecting padding, gaps, and radius to UI components.</li>
-                                <li>Standardized tokens for charts and data visualization elements.</li>
-                            </ul>
-
-                        </div>
-
-                        <Image
-                            src="/pocketwatchproject/semantics.png"
-                            alt="Semantics Library"
-                            width={1400}
-                            height={900}
-                            className="rounded-xl"
-                        />
-
-                    </div>
-
-                    {/* UI Examples */}
-                    <div className="grid md:grid-cols-2 gap-16 items-start mb-8">
-
-                        <div className="space-y-6">
-                            <h4 className="text-2xl font-semibold">
-                                Components
-        </h4>
-
-                            <p className="text-lg text-gray-700 leading-relaxed">
-                                Components demonstrate how semantic tokens are applied within real interface patterns.
-                                Token annotations illustrate how typography, color, spacing, and radius combine to
-                                create consistent UI elements across the product.
-        </p>
-
-                            <ul className="text-lg text-gray-700 list-disc ml-5 space-y-2">
-                                <li>Financial cards displaying budgets, categories, and spending summaries.</li>
-                                <li>Chart components visualizing income and expenses across time.</li>
-                                <li>Transaction rows and subscription modules built from shared tokens.</li>
-                                <li>Annotated examples showing the relationship between tokens and UI elements.</li>
-                            </ul>
-
-                        </div>
-
-                        <Image
-                            src="/pocketwatchproject/uiexamples.png"
-                            alt="UI Examples Library"
-                            width={1400}
-                            height={900}
-                            className="rounded-xl"
-                        />
-
-                    </div>
-
-                </section>
-
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-                {/* Solution */}
-                <section className="mb-16">
-
-
-                    <div className="mb-8">
-                            <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">
-                                SOLUTION
-    </h2>
-                            <h3 className="text-3xl font-medium mb-6">
-                            System applied across the product
-    </h3>
-                            
-                    </div>
-
-                    <Image
-                        src="/pocketwatchproject/mainpages.png"
-                        alt="Wireframes"
-                        width={1400}
-                        height={900}
-                        className="w-full rounded-lg object-cover"
-                    />
-
-                </section>
-
-
-                <div className="w-full h-px bg-gray-200 my-16" />
-
-
-                {/* FINAL DESIGN */}
-                <section className="mb-16">
-
-                    <div className="grid md:grid-cols-2 gap-8 mb-8">
-                        <div className="relative w-full max-w-md lg:max-w-lg aspect-square flex items-center justify-center mx-auto">
-                        <video
-                            src="/pocketwatchproject/PocketWatch.mp4"
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                            className="w-full h-full object-contain"
-                            />
-                            </div>
-
-                        <div className="text-gray-700 leading-relaxed space-y-3">
-                            <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">FINAL DESIGN</h2>
-                            <h3 className="text-3xl font-medium text-gray-900 mb-6">Pocket Watch offers control over your finances</h3>
-                         
-                           
-
-                            <p className="text-lg text-gray-700 max-w-3xl">
-                                Pocket Watch brings key financial information into a single, focused experience.
-                                The design emphasizes clear hierarchy, modern navigation, and visual feedback that
-                                helps users quickly understand their financial situation. Rather than overwhelming
-                                users with raw data, the design highlights what matters most.
-    </p>
-           
-                        </div>
-
-                        
-                    </div>
-
-            
-
-                </section>
-
-
-
-                <div className="w-full h-px bg-gray-200 my-16"></div>
-
-
-                {/* Reflection */}
-                <section className="mb-16">
-                    <h2 className="text-base font-semibold tracking-widest text-gray-500 mb-3">REFLECTION</h2>
-                    <h3 className="text-3xl font-medium mb-4">Key Takeaways</h3>
-
-                    <ul className="text-lg text-gray-700 list-disc ml-5 space-y-2">
-                        <li><strong>Strengthened product thinking:</strong> This project enhanced my ability to prioritize and present complex, data-heavy information clearly, balancing user needs with business goals.</li>
-                        <li><strong>Designing for real user behavior:</strong> I was reminded that effective interfaces are shaped by users interaction, emphasizing the value of problem definition and feedback ideation.</li>
-                        <li><strong>Consistency and design systems:</strong> Following a design system reinforced the importance of maintaining visual and functional consistency, ensuring scalability and a cohesive user experience.</li>
-
-                    </ul>
-                </section>
-
-                {/* OTHER CASE STUDIES */}
-                <section className="pt-10 border-t border-gray-200">
-                    <h2 className="text-xl font-medium text-gray-900 mb-6">
-                        Other Case Studies
-          </h2>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <Link
-                            href="/projects/pleachproject"
-                            className="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition"
-                        >
-                            <Image
-                                src="/pleachtn.png"
-                                alt="Project thumbnail"
-                                width={800}
-                                height={600}
-                                className="object-cover w-full"
-                            />
-                            <div className="p-4 text-lg font-medium text-gray-800">
-                                Pleach App
-              </div>
-                        </Link>
-
-                        <Link
-                            href="/projects/beambuddyproject"
-                            className="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition"
-                        >
-                            <Image
-                                src="/beambuddytn.png"
-                                alt="Project thumbnail"
-                                width={800}
-                                height={600}
-                                className="object-cover w-full"
-                            />
-                            <div className="p-4 text-lg font-medium text-gray-800">
-                                Beam Buddy
-              </div>
-                        </Link>
-                    </div>
-                </section>
-
-            </div>
-
-            <footer className="py-12 bg-gray-50 border-t border-gray-100">
-                <div className="max-w-6xl mx-auto text-center text-gray-500 text-sm">
-                    <p>© 2026 Colin O&apos;Neill. All rights reserved.</p>
-                </div>
-            </footer>
-        </div>
-    )
+            <span className="block">
+                <strong className="text-gray-700">Validation and its limits.</strong>{" "}
+                The problem is common, as the research shows. Next is a usability
+                test with five people in the target audience, measuring task success and time to log a transaction.
+            </span>
+        </>
+    ),
+
+    /* ================= 07 · REFLECTION ================= */
+    learned: "Speed comes from direction. AI took Pocket Watch from concept to working app in a few hours of build time, but only because the hard thinking came first: the problem, the bank app audit and four specs. My role shifted from writing every line to directing, reviewing and deciding. Faster building also lets me test ideas and iterated quicker.",
+    differently: "Design for data safety from day one: in a finance app, durability is part of the experience, not an infrastructure detail. I’d also get other people using the app earlier.",
+    nextSteps: "Conduct a five-person usability test with the target audience, and implement automatic backups.",
+
+    /* ================= OTHER CASE STUDIES ================= */
+    related: [
+        { title: "ED Wait Times Website Redesign", href: "/projects/edwtproject", image: "/edwttn.png" },
+        { title: "AI Patient Safety Platform", href: "/projects/pslsproject", image: "/pslstn.png" },
+    ],
+}
+
+export default function PocketWatchProjectPage() {
+    return <CaseStudyLayout data={caseStudy} />
 }

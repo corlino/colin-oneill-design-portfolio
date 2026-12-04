@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Fragment, useEffect, useState, type ReactNode } from "react"
-import { ArrowLeft, ArrowUp, ArrowUpRight, ImageIcon } from "lucide-react"
+import { ArrowLeft, ArrowUp, ArrowUpRight, FileText, ImageIcon } from "lucide-react"
 import { ZoomableImage } from "@/components/ZoomableImage"
 
 /* ------------------------------------------------------------------ */
@@ -20,6 +20,7 @@ export type CaseStudyImage = {
     height: number       // the image file's real pixel height
     caption?: Text
     half?: boolean       // Solution images only: true = half width (pairs sit side by side)
+    third?: boolean      // Solution images only: consecutive third images share one row at the same height
 }
 
 export type CaseStudy = {
@@ -36,6 +37,7 @@ export type CaseStudy = {
     timeline: Text
     team: Text
     tools: Text
+    summaryLinks?: { label: string; href: string }[]   // optional buttons under the Result, e.g. a live demo
     hero: CaseStudyImage
 
     // 01 · Problem & context
@@ -51,13 +53,15 @@ export type CaseStudy = {
     // 03 · Process (keep under ~200 words)
     methods: { method: Text; why: Text }[]
     keyInsight: Text
-    artifactLinks: { label: string; href: string }[]   // e.g. persona, journey map (opens in a new tab)
+    artifactLinks?: { label: string; href: string }[]  // optional: e.g. persona, journey map (opens in a new tab)
 
     // 04 · Key decisions & tradeoffs
     decisions: { chose: Text; rejected: Text; why: Text }[]
 
     // 05 · Solution
     solutionImages: CaseStudyImage[]
+    solutionNote?: Text                                 // optional text under the images
+    documents?: { label: string; href: string; meta?: string }[]   // optional downloadable docs, e.g. PDFs
 
     // 06 · Outcomes & impact
     outcomes: { value: Text; label: Text }[]
@@ -66,6 +70,7 @@ export type CaseStudy = {
     // 07 · Reflection
     learned: Text
     differently: Text
+    nextSteps?: Text            // optional: shows a "Next steps" block
 
     // Other case studies (bottom of page)
     related: { title: string; href: string; image: string }[]
@@ -86,6 +91,18 @@ const sections = [
 ]
 
 const num = (i: number) => String(i + 1).padStart(2, "0")
+
+/** Splits Solution images into runs of `third` images (shown as one same-height row) and everything else. */
+function groupSolutionImages(images: CaseStudyImage[]) {
+    const groups: { row: boolean; images: CaseStudyImage[] }[] = []
+    for (const img of images) {
+        const row = !!img.third
+        const last = groups[groups.length - 1]
+        if (last && last.row === row) last.images.push(img)
+        else groups.push({ row, images: [img] })
+    }
+    return groups
+}
 
 /** Highlights placeholder text that still needs your real content. */
 export function Fill({ children }: { children: ReactNode }) {
@@ -211,7 +228,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
             <div id="top">
                 {d.draft && (
                     <div className="bg-amber-50 border-b border-amber-100 px-8 py-3 text-sm text-amber-900 text-center">
-                        Sample layout. <Fill>Highlighted text</Fill> is placeholder content to replace.
+                        Draft. <Fill>Highlighted text</Fill> is placeholder content to replace.
                     </div>
                 )}
             </div>
@@ -247,6 +264,22 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 <T v={d.result} ph="One-line result" />
                             </p>
                         </div>
+                        {d.summaryLinks && d.summaryLinks.length > 0 && (
+                            <div className="flex flex-wrap gap-3">
+                                {d.summaryLinks.map((l, i) => (
+                                    <a
+                                        key={i}
+                                        href={l.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-lg font-medium text-gray-900 transition-colors hover:bg-gray-900 hover:text-white"
+                                    >
+                                        {l.label}
+                                        <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                    </a>
+                                ))}
+                            </div>
+                        )}
                     </div>
 
                     {/* Quick facts */}
@@ -360,7 +393,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 <p className="text-lg text-gray-700 leading-relaxed">
                                     <strong>Key insight:</strong> <T v={d.keyInsight} ph="The finding that shaped the design" />
                                 </p>
-                                {d.artifactLinks.length > 0 && (
+                                {d.artifactLinks && d.artifactLinks.length > 0 && (
                                     <div className="flex flex-wrap gap-3">
                                         {d.artifactLinks.map((a, i) =>
                                             a.href ? (
@@ -382,7 +415,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                         <SectionHeading>{heading("decisions")}</SectionHeading>
                         <div className="space-y-6">
                             {d.decisions.map((dec, i) => (
-                                <div key={i} className="grid md:grid-cols-12 gap-6 rounded-xl border border-gray-200 p-6">
+                                <div key={i} id={`decision-${i + 1}`} className="grid md:grid-cols-12 gap-6 rounded-xl border border-gray-200 p-6 scroll-mt-32">
                                     <div className="md:col-span-1 text-xs font-semibold tracking-wider text-gray-400 pt-1">{num(i)}</div>
                                     <div className="md:col-span-5">
                                         <div className="text-xs font-semibold tracking-widest text-[#1a8db3] mb-2">I CHOSE</div>
@@ -406,20 +439,67 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                     {/* ============ 05 · SOLUTION ============ */}
                     <section id="solution" className="scroll-mt-32">
                         <SectionHeading>{heading("solution")}</SectionHeading>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {d.solutionImages.map((img, i) => (
-                                <figure key={i} className={`space-y-3 ${img.half ? "" : "md:col-span-2"}`}>
-                                    <Picture
-                                        img={img}
-                                        sizes={img.half ? "(min-width: 1024px) 450px, 100vw" : "(min-width: 1280px) 900px, 100vw"}
-                                        className={`w-full h-auto rounded-xl ${img.half ? "border border-gray-100" : ""}`}
-                                    />
-                                    {img.caption !== undefined && (
-                                        <figcaption className="text-sm text-gray-500"><T v={img.caption} ph="Caption" /></figcaption>
-                                    )}
-                                </figure>
-                            ))}
+                        <div className="grid md:grid-cols-6 gap-6">
+                            {groupSolutionImages(d.solutionImages).map((group, g) =>
+                                group.row ? (
+                                    /* Three-across row: each image's width follows its proportions, so all share one height */
+                                    <div key={g} className="md:col-span-6 flex flex-col gap-6 md:flex-row">
+                                        {group.images.map((img, i) => (
+                                            <figure
+                                                key={i}
+                                                className="min-w-0 space-y-3 md:[flex:var(--ar)_1_0%]"
+                                                style={{ ["--ar" as string]: String(img.src ? img.width / img.height : 16 / 9) }}
+                                            >
+                                                <Picture img={img} sizes="(min-width: 1024px) 400px, 100vw" className="w-full h-auto rounded-xl border border-gray-100" />
+                                                {img.caption !== undefined && (
+                                                    <figcaption className="text-sm text-gray-500"><T v={img.caption} ph="Caption" /></figcaption>
+                                                )}
+                                            </figure>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    group.images.map((img, i) => (
+                                        <figure key={`${g}-${i}`} className={`space-y-3 ${img.half ? "md:col-span-3" : "md:col-span-6"}`}>
+                                            <Picture
+                                                img={img}
+                                                sizes={img.half ? "(min-width: 1024px) 450px, 100vw" : "(min-width: 1280px) 900px, 100vw"}
+                                                className={`w-full h-auto rounded-xl ${img.half ? "border border-gray-100" : ""}`}
+                                            />
+                                            {img.caption !== undefined && (
+                                                <figcaption className="text-sm text-gray-500"><T v={img.caption} ph="Caption" /></figcaption>
+                                            )}
+                                        </figure>
+                                    ))
+                                )
+                            )}
                         </div>
+                        {d.solutionNote && (
+                            <div className="mt-12 max-w-3xl text-lg text-gray-700 leading-relaxed">{d.solutionNote}</div>
+                        )}
+                        {d.documents && d.documents.length > 0 && (
+                            <div className="mt-8 grid sm:grid-cols-2 gap-4">
+                                {d.documents.map((doc, i) =>
+                                    doc.href ? (
+                                        <a
+                                            key={i}
+                                            href={doc.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group flex items-center gap-4 rounded-xl border border-gray-200 p-5 transition-colors hover:border-gray-900"
+                                        >
+                                            <FileText className="h-8 w-8 shrink-0 text-[#1a8db3]" />
+                                            <div className="min-w-0 flex-1">
+                                                <div className="font-medium text-gray-900">{doc.label}</div>
+                                                {doc.meta && <div className="text-sm text-gray-500">{doc.meta}</div>}
+                                            </div>
+                                            <ArrowUpRight className="h-5 w-5 shrink-0 text-gray-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gray-900" />
+                                        </a>
+                                    ) : (
+                                        <Fill key={i}>{doc.label || "Document"}: add file path</Fill>
+                                    )
+                                )}
+                            </div>
+                        )}
                     </section>
 
                     {/* ============ 06 · OUTCOMES & IMPACT ============ */}
@@ -433,21 +513,27 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 </div>
                             ))}
                         </div>
-                        {d.outcomesNote && <p className="text-gray-500">{d.outcomesNote}</p>}
+                        {d.outcomesNote && <div className="text-gray-500">{d.outcomesNote}</div>}
                     </section>
 
                     {/* ============ 07 · REFLECTION ============ */}
                     <section id="reflection" className="scroll-mt-32">
                         <SectionHeading>{heading("reflection")}</SectionHeading>
-                        <div className="grid md:grid-cols-2 gap-10">
+                        <div className="space-y-10 max-w-3xl">
                             <div>
                                 <h4 className="text-lg font-semibold text-gray-900 mb-3">What I learned</h4>
-                                <p className="text-lg text-gray-700 leading-relaxed"><T v={d.learned} ph="What you learned" /></p>
+                                <div className="text-lg text-gray-700 leading-relaxed"><T v={d.learned} ph="What you learned" /></div>
                             </div>
                             <div>
                                 <h4 className="text-lg font-semibold text-gray-900 mb-3">What I’d do differently</h4>
-                                <p className="text-lg text-gray-700 leading-relaxed"><T v={d.differently} ph="What you'd do differently next time" /></p>
+                                <div className="text-lg text-gray-700 leading-relaxed"><T v={d.differently} ph="What you'd do differently next time" /></div>
                             </div>
+                            {d.nextSteps && (
+                                <div>
+                                    <h4 className="text-lg font-semibold text-gray-900 mb-3">Next steps</h4>
+                                    <div className="text-lg text-gray-700 leading-relaxed">{d.nextSteps}</div>
+                                </div>
+                            )}
                         </div>
                     </section>
 

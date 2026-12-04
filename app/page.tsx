@@ -40,29 +40,7 @@ const projects = [
     },
 
 
-    {
-        id: "calexisproject",
-        isStatic: true,
-        title: "Calexis AI Chatbot Teams App",
-        description:
-            "Enhancing the way digital support teams respond to solutions.",
-        image: "/calexistn.png?height=400&width=600",
-        tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
-        year: "2025",
-        company: "Fraser Health Authority",
-    },
 
-    {
-        id: "samplecasestudy",          // layout experiment: new case study structure
-        isStatic: true,
-        title: "ED Wait Times (New Layout Sample)",
-        description:
-            "Experimental case study layout: summary first, then decisions and impact.",
-        image: "/edwttn.png?height=400&width=600",
-        tags: ["Figma", "Web Design", "Case Study Layout"],
-        year: "2025",
-        company: "Fraser Health Authority",
-    },
 
 
 
@@ -83,49 +61,19 @@ const projects = [
     //    tags: ["Product Design", "Flashlight", "3D Design", "UX Research"],
     //  year: "2023",
     //},
-]
-
-const projects2 = [
-
-
     {
         id: "pocketwatchproject",
         isStatic: true,
         title: "Pocket Watch Mobile App",
         description:
-            "Concept designed to improve personal financial management.",
+            "Designing and shipping a personal finance app that cut my monthly money review from 2 hours to 5 minutes.",
         image: "/pocketwatchtn.png?height=400&width=600",
         tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
         year: "2026",
         company: "Personal Project",
     },
-
-
-    {
-        id: "pleachproject",
-        isStatic: true,
-        title: "Pleach App",
-        description:
-            "Creating efficiency in the legal tech industry.",
-        image: "/pleachtn.png?height=400&width=600",
-        tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
-        year: "2025",
-        company: "Personal Project",
-    },
-
-    {
-        id: "beambuddyproject",
-        isStatic: true,
-        title: "Beam Buddy",
-        description:
-            "A flashlight toy designed for an often-overlooked user group.",
-        image: "/beambuddytn.png?height=400&width=600",
-        tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
-        year: "2023",
-        company: "School Project",
-    },
-
 ]
+
 
 
 
@@ -154,11 +102,6 @@ const heroCarouselItems = [
         href: "/projects/pocketwatchproject",
         src: "/pocketwatchproject/feature.png",
         alt: "Project thumbnail",
-    },
-    {
-        href: "/projects/pleachproject",
-        src: "/pleachproject/feature.png",
-        alt: "Pleach project thumbnail",
     },
     {
         href: "/projects/edwtproject",
@@ -493,7 +436,7 @@ export default function HomePage() {
 
                     <motion.div className="space-y-12" variants={fadeUp}>
                         <motion.h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8 text-center" variants={fadeUp}>
-                            Healthcare Products
+                            My Work
       </motion.h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 auto-rows-fr">
@@ -550,68 +493,6 @@ export default function HomePage() {
                             ))}
                         </div>
 
-                        <motion.div className="space-y-12" variants={fadeUp}>
-                            <motion.h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8 text-center" variants={fadeUp}>
-                                Other Products
-      </motion.h2>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 auto-rows-fr">
-                                {projects2.map((project2, index) => (
-                                    <motion.div
-                                        key={project2.id}
-                                        initial={{ opacity: 0, y: 24 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true, amount: 0.2 }}
-                                        transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
-                                    >
-                                        <Link
-                                            href={`/projects/${project2.id}`}
-                                            className="group block h-full focus:outline-none focus:ring-2 focus:ring-gray-300 rounded-xl"
-                                        >
-                                        <article className="
-              h-full
-              rounded-xl
-              bg-white
-              border border-gray-100
-              shadow-sm
-              transition-all duration-300
-              group-hover:-translate-y-1
-              group-hover:shadow-xl
-            ">
-                                            {/* Image */}
-                                            <div className="aspect-[3/2] overflow-hidden rounded-t-xl bg-gray-100">
-                                                <Image
-                                                    src={project2.image || "/placeholder.svg"}
-                                                    alt={project2.title}
-                                                    width={600}
-                                                    height={400}
-                                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                                />
-                                            </div>
-
-                                            {/* Text */}
-                                            <div className="space-y-2 p-6">
-                                                <h4 className="text-xl font-medium text-gray-900 group-hover:text-gray-600 transition-colors">
-                                                    {project2.title}
-                                                </h4>
-
-                                                <p className="text-gray-400 text-base leading-relaxed">
-                                                    {project2.description}
-                                                </p>
-
-                                                <div className="text-gray-400 text-sm">
-                                                    {project2.company} • {project2.year}
-                                                </div>
-                                            </div>
-                                        </article>
-                                        </Link>
-                                    </motion.div>
-                                ))}
-                            </div>
-
-
-
-                        </motion.div>
 
 
                     </motion.div>

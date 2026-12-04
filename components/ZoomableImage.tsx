@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image, { type ImageProps } from "next/image"
 import * as Dialog from "@radix-ui/react-dialog"
 import { X, ZoomIn, ZoomOut } from "lucide-react"
@@ -12,12 +12,18 @@ import { X, ZoomIn, ZoomOut } from "lucide-react"
  * - Esc, the ✕ button, or clicking the dark background closes it.
  *
  * Use it exactly like <Image>: <ZoomableImage src=... alt=... width=... height=... />
+ * Pass `trigger` to open the image from a text link instead of a thumbnail:
+ *   <ZoomableImage src=... alt=... width=... height=... trigger="information architecture" />
+ * Very tall images (more than twice as tall as wide) open fitted to the screen width, so they can be scrolled.
+ * Pass `whiteBackground` for a transparent image that needs white behind it in the viewer (e.g. a diagram).
  */
-export function ZoomableImage({ className, sizes, priority, ...props }: ImageProps) {
+export function ZoomableImage({ className, sizes, priority, trigger, triggerClassName, whiteBackground, ...props }: ImageProps & { trigger?: ReactNode; triggerClassName?: string; whiteBackground?: boolean }) {
     const [open, setOpen] = useState(false)
     const [zoomed, setZoomed] = useState(false)
 
     const fullWidth = Math.min(Number(props.width) || 3840, 3840)
+    const tall = Number(props.height) > Number(props.width) * 2
+    const bg = whiteBackground ? " bg-white" : ""
 
     const onOpenChange = (next: boolean) => {
         setOpen(next)
@@ -27,6 +33,14 @@ export function ZoomableImage({ className, sizes, priority, ...props }: ImagePro
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Trigger asChild>
+                {trigger ? (
+                    <button
+                        type="button"
+                        className={triggerClassName ?? "inline cursor-zoom-in underline underline-offset-4 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#47C7F0] rounded"}
+                    >
+                        {trigger}
+                    </button>
+                ) : (
                 <button
                     type="button"
                     aria-label={`Enlarge image: ${props.alt}`}
@@ -37,6 +51,7 @@ export function ZoomableImage({ className, sizes, priority, ...props }: ImagePro
                         <ZoomIn className="h-4 w-4" />
                     </span>
                 </button>
+                )}
             </Dialog.Trigger>
 
             <Dialog.Portal>
@@ -68,7 +83,7 @@ export function ZoomableImage({ className, sizes, priority, ...props }: ImagePro
 
                     {/* Image area: clicking the dark background closes */}
                     <div
-                        className={`min-h-0 flex-1 overflow-auto ${zoomed ? "" : "flex items-center justify-center px-4 pb-8 md:px-10"}`}
+                        className={`min-h-0 flex-1 overflow-auto ${zoomed ? "" : tall ? "px-4 pb-8 md:px-10" : "flex items-center justify-center px-4 pb-8 md:px-10"}`}
                         onClick={(e) => {
                             if (e.target === e.currentTarget) onOpenChange(false)
                         }}
@@ -81,8 +96,10 @@ export function ZoomableImage({ className, sizes, priority, ...props }: ImagePro
                             style={zoomed ? { width: fullWidth, maxWidth: "none", height: "auto" } : undefined}
                             className={
                                 zoomed
-                                    ? "mx-auto cursor-zoom-out"
-                                    : "h-auto max-h-[calc(100vh-7rem)] w-auto max-w-full cursor-zoom-in object-contain"
+                                    ? `mx-auto cursor-zoom-out${bg}`
+                                    : tall
+                                    ? `mx-auto h-auto w-full max-w-5xl cursor-zoom-in rounded-lg${bg}`
+                                    : `h-auto max-h-[calc(100vh-7rem)] w-auto max-w-full cursor-zoom-in object-contain${bg}`
                             }
                         />
                     </div>

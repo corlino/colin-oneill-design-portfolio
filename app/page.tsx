@@ -27,17 +27,6 @@ const projects = [
         year: "2025",
         company: "Fraser Health Authority",
     },
-    {
-        id: "pslsproject",
-        isStatic: true,
-        title: "AI Patient Safety Platform",
-        description:
-            "Integrating AI with patient safety data to reduce harm.",
-        image: "/pslstn.png?height=400&width=600",
-        tags: ["Tailwind", "Healthcare", "Web Design", "Data Visualization"],
-        year: "2025",
-        company: "Fraser Health Authority",
-    },
 
 
 
@@ -71,6 +60,17 @@ const projects = [
         tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
         year: "2026",
         company: "Personal Project",
+    },
+    {
+        id: "pslsproject",
+        isStatic: true,
+        title: "AI Patient Safety Platform",
+        description:
+            "Integrating AI with patient safety data to reduce harm.",
+        image: "/pslstn.png?height=400&width=600",
+        tags: ["Tailwind", "Healthcare", "Web Design", "Data Visualization"],
+        year: "2025",
+        company: "Fraser Health Authority",
     },
 ]
 

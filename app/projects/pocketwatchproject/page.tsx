@@ -178,7 +178,7 @@ const caseStudy: CaseStudy = {
                 <strong className="text-gray-700">What testing and daily use changed.</strong>
                 <ul className="mt-2 ml-5 list-disc space-y-1">
                     <li>Supabase’s free tier has no automatic backups, so I added a manual backup that saves to my phone and restores by overwriting.</li>
-                    <li>The amount field’s auto-focus pushed the form behind the keyboard, so the sheet now slides up fully visible.</li>
+                    <li>The amount field’s auto-focus pushed the form up and outside the visible screen when the keyboard came up. To fix this I removed the auto-focus and kept the transaction pop-up fixed after opening.</li>
                     <li>
                         The balance headline went unused, which led to{" "}
                         <a href="#decision-1" className="text-gray-700 underline underline-offset-4 hover:text-gray-900">Decision 01</a>.
@@ -188,7 +188,7 @@ const caseStudy: CaseStudy = {
             <span className="block">
                 <strong className="text-gray-700">Validation and its limits.</strong>{" "}
                 The problem is common, as the research shows. Next is a usability
-                test with five people in the target audience, measuring task success and time to log a transaction.
+                test with five people in the target audience, measuring time on tasks, and error rate.
             </span>
         </>
     ),

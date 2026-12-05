@@ -265,14 +265,16 @@ export default function HomePage() {
                     >
                         <motion.div className="md:col-span-6 space-y-6 text-left" variants={fadeUp}>
                             <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
-                                I'm Colin,
+                                I'm Colin, a
                             </motion.h1>
 
                             <motion.h1 className="text-5xl md:text-7xl text-gray-900 leading-tight font-semibold" variants={fadeUp}>
                                 UXUI Designer
                             </motion.h1>
 
-                          
+                            <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
+                                from New Jersey!
+                                </motion.h1>
 
                             <motion.div className="flex flex-wrap items-center gap-4 pt-2" variants={fadeUp}>
                                 <motion.div whileHover={{ y: -2 }} whileTap={{ y: 0 }}>

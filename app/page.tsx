@@ -376,7 +376,7 @@ export default function HomePage() {
                         >
                             <h2 className="text-lg font-medium text-gray-900">About</h2>
                             <p className="text-gray-600 text-lg leading-relaxed">
-                                I’ve led projects where insights from interviews, testing, and competitor analysis directly influence key design decisions. I've evolved my design process by integrating artificial intelligence to accelerate research, design and prototyping, enabling my teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to create high impact user centric solutions that produce desirable outcomes and meet business needs.</span>
+                                I'm a product designer and user advocate who turns everyday frustrations into products people trust, from first sketch to working tool. I've evolved my design process by integrating artificial intelligence to accelerate research, design and prototyping, enabling my teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to create high impact user centric solutions that produce desirable outcomes and meet business needs.</span>
                             </p>
                         </motion.div>
 

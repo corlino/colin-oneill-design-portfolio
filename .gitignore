@@ -1,3 +1,16 @@
 node_modules/
 .env
 .env.local
+
+# Next.js build output
+.next/
+out/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# macOS
+.DS_Store
+
+# Local Claude Code settings
+.claude/

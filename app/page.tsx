@@ -269,12 +269,10 @@ export default function HomePage() {
                             </motion.h1>
 
                             <motion.h1 className="text-5xl md:text-7xl text-gray-900 leading-tight font-semibold" variants={fadeUp}>
-                                Product & UXUI Designer
+                                UXUI Designer
                             </motion.h1>
 
-                            <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
-                                Based in North America
-                            </motion.h1>
+                          
 
                             <motion.div className="flex flex-wrap items-center gap-4 pt-2" variants={fadeUp}>
                                 <motion.div whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
@@ -376,7 +374,7 @@ export default function HomePage() {
                         >
                             <h2 className="text-lg font-medium text-gray-900">About</h2>
                             <p className="text-gray-600 text-lg leading-relaxed">
-                                I’ve led projects where insights from interviews, testing, and competitor analysis directly influenced key design and product decisions. I also have experience building and scaling design systems that create consistency, improve collaboration between design and engineering, and enable teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to always create thoughtful, human-centered experiences that solve real problems that support business needs</span>.
+                                I’ve led projects where insights from interviews, testing, and competitor analysis directly influence key design decisions. I've evolved my design process by integrating artificial intelligence to accelerate research, design and prototyping, enabling my teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to create high impact user centric solutions that produce desirable outcomes and meet business needs.</span>
                             </p>
                         </motion.div>
 

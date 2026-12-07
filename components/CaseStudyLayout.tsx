@@ -266,7 +266,9 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                         </div>
                         {d.summaryLinks && d.summaryLinks.length > 0 && (
                             <div className="flex flex-wrap gap-3">
-                                {d.summaryLinks.map((l, i) => (
+                                {d.summaryLinks.map((l, i) => !l.href ? (
+                                    <Fill key={i}>{l.label || "Link"}: add URL</Fill>
+                                ) : (
                                     <a
                                         key={i}
                                         href={l.href}
@@ -473,8 +475,8 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 )
                             )}
                         </div>
-                        {d.solutionNote && (
-                            <div className="mt-12 max-w-3xl text-lg text-gray-700 leading-relaxed">{d.solutionNote}</div>
+                        {d.solutionNote !== undefined && (
+                            <div className="mt-12 max-w-3xl text-lg text-gray-700 leading-relaxed"><T v={d.solutionNote} ph="Solution note, e.g. how it was built" /></div>
                         )}
                         {d.documents && d.documents.length > 0 && (
                             <div className="mt-8 grid sm:grid-cols-2 gap-4">
@@ -513,7 +515,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 </div>
                             ))}
                         </div>
-                        {d.outcomesNote && <div className="text-gray-500">{d.outcomesNote}</div>}
+                        {d.outcomesNote !== undefined && <div className="text-gray-500"><T v={d.outcomesNote} ph="Outcomes note, e.g. what testing changed and validation limits" /></div>}
                     </section>
 
                     {/* ============ 07 · REFLECTION ============ */}
@@ -528,10 +530,10 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                                 <h4 className="text-lg font-semibold text-gray-900 mb-3">What I’d do differently</h4>
                                 <div className="text-lg text-gray-700 leading-relaxed"><T v={d.differently} ph="What you'd do differently next time" /></div>
                             </div>
-                            {d.nextSteps && (
+                            {d.nextSteps !== undefined && (
                                 <div>
                                     <h4 className="text-lg font-semibold text-gray-900 mb-3">Next steps</h4>
-                                    <div className="text-lg text-gray-700 leading-relaxed">{d.nextSteps}</div>
+                                    <div className="text-lg text-gray-700 leading-relaxed"><T v={d.nextSteps} ph="Next steps" /></div>
                                 </div>
                             )}
                         </div>

@@ -92,7 +92,7 @@ const caseStudy: CaseStudy = {
         { value: "", label: "" },
         { value: "", label: "" },
     ],
-    outcomesNote: "Under NDA or not yet measured? Describe the direction and size of the change instead of exact numbers.",   // optional; set to "" to hide
+    outcomesNote: "Under NDA or not yet measured? Describe the direction and size of the change instead of exact numbers.",   // optional; delete this line to hide
 
     /* ================= 07 · REFLECTION ================= */
     learned: "",                 // what you learned

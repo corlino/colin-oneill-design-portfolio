@@ -72,6 +72,17 @@ const projects = [
         year: "2025",
         company: "Fraser Health Authority",
     },
+    {
+        id: "criticalcareproject",
+        isStatic: true,
+        title: "Critical Care Capacity Module",
+        description:
+            "Redesigning how critical care nurses report capacity, with one-click reuse of the previous shift's numbers.",
+        image: "/criticalcarecapacitymoduletn.png?height=400&width=600",
+        tags: ["Figma", "Figma Make", "Healthcare", "Form Design"],
+        year: "2026",
+        company: "Fraser Health Authority",
+    },
 ]
 
 

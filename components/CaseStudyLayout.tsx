@@ -543,7 +543,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                     {d.related.length > 0 && (
                         <section className="pt-10 border-t border-gray-200">
                             <h2 className="text-xl font-medium text-gray-900 mb-6">Other Case Studies</h2>
-                            <div className="grid md:grid-cols-2 gap-6">
+                            <div className={`grid md:grid-cols-2 gap-6${d.related.length >= 3 ? " lg:grid-cols-3" : ""}`}>
                                 {d.related.map((r, i) => (
                                     <Fragment key={i}>
                                         {r.href ? (

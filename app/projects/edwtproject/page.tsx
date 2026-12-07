@@ -184,8 +184,8 @@ const caseStudy: CaseStudy = {
 
     // Other case studies
     related: [
-        { title: "AI Patient Safety Platform", href: "/projects/pslsproject", image: "/pslstn.png" },
         { title: "Pocket Watch", href: "/projects/pocketwatchproject", image: "/pocketwatchtn.png" },
+        { title: "Critical Care Capacity Module", href: "/projects/criticalcareproject", image: "/criticalcarecapacitymoduletn.png" },
     ],
 }
 

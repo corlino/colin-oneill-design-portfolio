@@ -179,6 +179,7 @@ const caseStudy: CaseStudy = {
     related: [
         { title: "Pocket Watch", href: "/projects/pocketwatchproject", image: "/pocketwatchtn.png" },
         { title: "ED Wait Times Website Redesign", href: "/projects/edwtproject", image: "/edwttn.png" },
+        { title: "Critical Care Capacity Module", href: "/projects/criticalcareproject", image: "/criticalcarecapacitymoduletn.png" },
     ],
 }
 

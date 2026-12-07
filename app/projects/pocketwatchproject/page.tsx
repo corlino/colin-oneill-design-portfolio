@@ -201,7 +201,7 @@ const caseStudy: CaseStudy = {
     /* ================= OTHER CASE STUDIES ================= */
     related: [
         { title: "ED Wait Times Website Redesign", href: "/projects/edwtproject", image: "/edwttn.png" },
-        { title: "AI Patient Safety Platform", href: "/projects/pslsproject", image: "/pslstn.png" },
+        { title: "Critical Care Capacity Module", href: "/projects/criticalcareproject", image: "/criticalcarecapacitymoduletn.png" },
     ],
 }
 

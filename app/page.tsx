@@ -15,8 +15,28 @@ import MobileMenu from "@/components/MobileMenu"
 import { useEffect, useState } from "react";
 
 const projects = [
-
-
+    {
+        id: "criticalcareproject",
+        isStatic: true,
+        title: "Critical Care Capacity Module",
+        description:
+            "Redesigning how critical care nurses report capacity, with one-click reuse of the previous shift's numbers.",
+        image: "/criticalcarecapacitymoduletn.png?height=400&width=600",
+        tags: ["Figma", "Figma Make", "Healthcare", "Form Design"],
+        year: "2026",
+        company: "Fraser Health Authority",
+    },
+    {
+        id: "pocketwatchproject",
+        isStatic: true,
+        title: "Pocket Watch Mobile App",
+        description:
+            "Designing and shipping a personal finance app that cut my monthly money review from 2 hours to 5 minutes.",
+        image: "/pocketwatchtn.png?height=400&width=600",
+        tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
+        year: "2026",
+        company: "Personal Project",
+    },
     {
         id: "edwtproject",              // <-- MATCHES THE STATIC PAGE ROUTE
         isStatic: true,                 // <-- ADDED
@@ -27,6 +47,8 @@ const projects = [
         year: "2025",
         company: "Fraser Health Authority",
     },
+
+
 
 
 
@@ -50,28 +72,6 @@ const projects = [
     //    tags: ["Product Design", "Flashlight", "3D Design", "UX Research"],
     //  year: "2023",
     //},
-    {
-        id: "pocketwatchproject",
-        isStatic: true,
-        title: "Pocket Watch Mobile App",
-        description:
-            "Designing and shipping a personal finance app that cut my monthly money review from 2 hours to 5 minutes.",
-        image: "/pocketwatchtn.png?height=400&width=600",
-        tags: ["Chatbot", "AI LLM", "Machine Learning Tool"],
-        year: "2026",
-        company: "Personal Project",
-    },
-    {
-        id: "criticalcareproject",
-        isStatic: true,
-        title: "Critical Care Capacity Module",
-        description:
-            "Redesigning how critical care nurses report capacity, with one-click reuse of the previous shift's numbers.",
-        image: "/criticalcarecapacitymoduletn.png?height=400&width=600",
-        tags: ["Figma", "Figma Make", "Healthcare", "Form Design"],
-        year: "2026",
-        company: "Fraser Health Authority",
-    },
 ]
 
 

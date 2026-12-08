@@ -540,7 +540,7 @@ export default function HomePage() {
                                 <div className="text-xs text-gray-400">Explore</div>
                             </div>
                             <p className="text-sm leading-relaxed mb-3">
-                                I surface problems and opportunities through stakeholder interviews, user research, and analytics — casting a wide net to understand context and constraints.
+                                I surface problems and opportunities through stakeholder interviews, user research, and analytics, <span className="text-[#95ACD8]">using AI to organize my findings</span>.
         </p>
                             <div className="text-xs text-gray-500">
                                 Artifacts: research notes, user journey maps, analytics insights, sketches
@@ -553,7 +553,7 @@ export default function HomePage() {
                                 <div className="text-xs text-gray-400">Synthesize</div>
                             </div>
                             <p className="text-sm leading-relaxed mb-3">
-                                I synthesize research into clear problem statements, prioritized user needs, and success criteria that align with business goals.
+                                I synthesize research into clear problem statements, prioritized user needs, and success criteria (and, when building, product specs) that align with business goals.
         </p>
                             <div className="text-xs text-gray-500">
                                 Artifacts: problem documentation, personas, user flows, prioritized roadmap, empathy maps
@@ -566,7 +566,7 @@ export default function HomePage() {
                                 <div className="text-xs text-gray-400">Iterate</div>
                             </div>
                             <p className="text-sm leading-relaxed mb-3">
-                                I rapidly ideate, wireframe, and prototype multiple solutions, collaborating closely with PMs and engineers to test feasibility.
+                                I rapidly ideate, wireframe, and build prototypes, <span className="text-[#95ACD8]">using AI to turn designs into working MVPs</span>, then collaborate closely with PMs and engineers to check feasibility.
         </p>
                             <div className="text-xs text-gray-500">
                                 Artifacts: wireframes, design systems, high-fidelity designs, interactive prototypes
@@ -579,7 +579,7 @@ export default function HomePage() {
                                 <div className="text-xs text-gray-400">Validate</div>
                             </div>
                             <p className="text-sm leading-relaxed mb-3">
-                                I validate solutions through usability testing and metrics, then hand off polished specs and work with engineering to ship and measure impact.
+                                I validate solutions through usability testing and metrics, then work with cross-functional teams to ship and measure impact.
         </p>
                             <div className="text-xs text-gray-500">
                                 Artifacts: usability reports, final prototypes, success metrics, delivery plan

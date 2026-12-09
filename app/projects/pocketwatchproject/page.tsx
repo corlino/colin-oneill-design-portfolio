@@ -39,8 +39,7 @@ const caseStudy: CaseStudy = {
     context: (
         <>
             <span className="block mb-4">
-                Pocket Watch is a mobile app for people who are financially stable but unsure where their money goes.
-                For years I had a loose sense of my own finances. As they grew more complex, with more bills and recurring
+                For years I had a loose sense of my own finances, and as they grew more complex, with more bills and recurring
                 payments, that vagueness turned into anxiety about whether I was saving enough. Getting real answers from
                 my bank app meant hours of sorting by hand.
             </span>
@@ -183,6 +182,8 @@ const caseStudy: CaseStudy = {
                         The balance headline went unused, which led to{" "}
                         <a href="#decision-1" className="text-gray-700 underline underline-offset-4 hover:text-gray-900">Decision 01</a>.
                     </li>
+                    <li>Overall the solution lowered my level of anxiety, the month of November 2026 was so clear to me and I am more optimistic for the future of my savings.</li>
+
                 </ul>
             </div>
             <span className="block">

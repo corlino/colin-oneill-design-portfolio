@@ -265,16 +265,14 @@ export default function HomePage() {
                     >
                         <motion.div className="md:col-span-6 space-y-6 text-left" variants={fadeUp}>
                             <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
-                                I'm Colin, a
+                                My name is Colin,
                             </motion.h1>
 
                             <motion.h1 className="text-5xl md:text-7xl text-gray-900 leading-tight font-semibold" variants={fadeUp}>
-                                UXUI Designer
+                                I design at the intersection of people, products, and technology.
                             </motion.h1>
 
-                            <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
-                                from New Jersey!
-                                </motion.h1>
+                
 
                             <motion.div className="flex flex-wrap items-center gap-4 pt-2" variants={fadeUp}>
                                 <motion.div whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
@@ -376,7 +374,7 @@ export default function HomePage() {
                         >
                             <h2 className="text-lg font-medium text-gray-900">About</h2>
                             <p className="text-gray-600 text-lg leading-relaxed">
-                                I'm a product designer and user advocate who turns everyday frustrations into products people trust, from first sketch to working tool. I've evolved my design process by integrating artificial intelligence to accelerate research, design and prototyping, enabling my teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to create high impact user centric solutions that produce desirable outcomes and meet business needs.</span>
+                                I'm a Product Designer who turns everyday frustrations into products people trust, from first sketch to working tool. I've evolved my design process by integrating artificial intelligence to accelerate research, design and prototyping, enabling my teams to ship more efficiently. <span className="font-medium text-gray-900"> My goal is to create high impact user centric solutions that produce desirable outcomes and meet business needs.</span>
                             </p>
                         </motion.div>
 

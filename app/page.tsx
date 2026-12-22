@@ -47,6 +47,17 @@ const projects = [
         year: "2025",
         company: "Fraser Health Authority",
     },
+    {
+        id: "colintaireproject",
+        isStatic: true,
+        title: "Colintaire",
+        description:
+            "Designing and shipping an ad-free solitaire game with a five-column board and customizable card artwork.",
+        image: "/colintairetn.png?height=400&width=600",
+        tags: ["Figma", "Claude Code", "Game Design", "Mobile"],
+        year: "2026",
+        company: "Personal Project",
+    },
 
 
 

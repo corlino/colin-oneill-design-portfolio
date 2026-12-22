@@ -186,6 +186,7 @@ const caseStudy: CaseStudy = {
     related: [
         { title: "Pocket Watch", href: "/projects/pocketwatchproject", image: "/pocketwatchtn.png" },
         { title: "Critical Care Capacity Module", href: "/projects/criticalcareproject", image: "/criticalcarecapacitymoduletn.png" },
+        { title: "Colintaire", href: "/projects/colintaireproject", image: "/colintairetn.png" },
     ],
 }
 

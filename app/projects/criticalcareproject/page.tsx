@@ -187,6 +187,7 @@ const caseStudy: CaseStudy = {
     related: [
         { title: "ED Wait Times Website Redesign", href: "/projects/edwtproject", image: "/edwttn.png" },
         { title: "Pocket Watch", href: "/projects/pocketwatchproject", image: "/pocketwatchtn.png" },
+        { title: "Colintaire", href: "/projects/colintaireproject", image: "/colintairetn.png" },
     ],
 }
 

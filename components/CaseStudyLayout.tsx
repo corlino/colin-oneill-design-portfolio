@@ -44,6 +44,7 @@ export type CaseStudy = {
     context: Text               // short paragraph
     userProblem: Text
     businessGoal: Text
+    goalLabel?: string          // optional: replaces the "BUSINESS GOAL" heading, e.g. "PRODUCT GOAL"
     constraint: Text            // one sentence: the specific constraint you designed within
 
     // 02 · My role
@@ -338,7 +339,7 @@ export function CaseStudyLayout({ data: d }: { data: CaseStudy }) {
                         <div className="grid md:grid-cols-3 gap-4">
                             {[
                                 ["USER PROBLEM", d.userProblem, "What users struggle with"],
-                                ["BUSINESS GOAL", d.businessGoal, "What the business needs"],
+                                [d.goalLabel ?? "BUSINESS GOAL", d.businessGoal, "What the business needs"],
                                 ["CONSTRAINT", d.constraint, "One sentence on the specific constraint you designed within"],
                             ].map(([label, value, ph]) => (
                                 <div key={label as string} className="rounded-xl border border-gray-200 p-5">

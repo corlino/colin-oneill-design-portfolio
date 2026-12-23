@@ -275,15 +275,17 @@ export default function HomePage() {
                         viewport={{ once: true, amount: 0.2 }}
                     >
                         <motion.div className="md:col-span-6 space-y-6 text-left" variants={fadeUp}>
-                            <motion.h1 className="text-4xl md:text-5xl text-gray-900 leading-tight" variants={fadeUp}>
+                            <motion.p className="text-xl md:text-2xl text-gray-600" variants={fadeUp}>
                                 My name is Colin,
+                            </motion.p>
+
+                            <motion.h1 className="text-4xl lg:text-5xl xl:text-6xl text-gray-900 leading-tight lg:leading-[1.15] xl:leading-[1.15] font-semibold text-balance" variants={fadeUp}>
+                                I'm a User Experience Designer who makes complex tools simple to use.
                             </motion.h1>
 
-                            <motion.h1 className="text-5xl md:text-7xl text-gray-900 leading-tight font-semibold" variants={fadeUp}>
-                                I design at the intersection of people, products, and technology.
-                            </motion.h1>
-
-                
+                            <motion.p className="max-w-xl text-lg md:text-xl text-gray-600 leading-relaxed" variants={fadeUp}>
+                                From dashboards used daily by 200+ people to a finance app I designed and shipped myself.
+                            </motion.p>
 
                             <motion.div className="flex flex-wrap items-center gap-4 pt-2" variants={fadeUp}>
                                 <motion.div whileHover={{ y: -2 }} whileTap={{ y: 0 }}>

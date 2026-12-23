@@ -61,7 +61,7 @@ export function ContactForm() {
             name="message"
             required
             className="w-full min-h-[150px]"
-            placeholder="How can I help you?"
+            placeholder="Tell me about your role or project"
           />
         </div>
 

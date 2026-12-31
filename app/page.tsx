@@ -145,10 +145,6 @@ export default function HomePage() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [heroSlideIndex, setHeroSlideIndex] = useState(0);
 
-    const handleLinkClick = () => {
-        setMobileMenuOpen(false);
-    };
-
     const goToPreviousHeroSlide = () => {
         setHeroSlideIndex((current) =>
             current === 0 ? heroCarouselItems.length - 1 : current - 1
@@ -214,16 +210,16 @@ export default function HomePage() {
                         </Link>
 
                         <div className="hidden md:flex items-center space-x-10">
-                            <Link href="#work" className="text-gray-600 hover:text-gray-900 text-xl transition-transform duration-200 hover:scale-110 hover:font-medium">
-                                Work
-        </Link>
+                            <Link href="#work" className="nav-link text-gray-600 hover:text-gray-900 text-xl transition-colors duration-200">
+                                <span className="nav-link-label">Work</span>
+                            </Link>
 
-                            <Link href="#process" className="text-gray-600 hover:text-gray-900 text-xl transition-transform duration-200 hover:scale-110 hover:font-medium">
-                                Process
-        </Link>
-                            <Link href="#contact" className="text-gray-600 hover:text-gray-900 text-xl transition-transform duration-200 hover:scale-110 hover:font-medium">
-                                Contact
-        </Link>
+                            <Link href="#process" className="nav-link text-gray-600 hover:text-gray-900 text-xl transition-colors duration-200">
+                                <span className="nav-link-label">Process</span>
+                            </Link>
+                            <Link href="#contact" className="nav-link text-gray-600 hover:text-gray-900 text-xl transition-colors duration-200">
+                                <span className="nav-link-label">Contact</span>
+                            </Link>
 
                            
 
@@ -231,17 +227,16 @@ export default function HomePage() {
                                 href="/resume.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#47C7F0] hover:text-[#722BFF] text-xl transition-transform duration-200 hover:scale-110 hover:font-medium"
+                                className="nav-link text-[#47C7F0] hover:text-[#722BFF] text-xl transition-colors duration-200"
                             >
-                                Resume
-        </a>
+                                <span className="nav-link-label">Resume</span>
+                            </a>
                         </div>
 
                         <div className="md:hidden">
                             <MobileMenu
                                 isOpen={mobileMenuOpen}
                                 setIsOpen={setMobileMenuOpen}
-                                onLinkClick={handleLinkClick}
                             />
                         </div>
                     </div>

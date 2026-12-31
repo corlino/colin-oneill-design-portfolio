@@ -92,3 +92,63 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Navigation links, desktop and mobile: a line in the logo colours draws in
+   from the right. The mobile menu also nudges its labels left by setting
+   --nav-link-nudge. Hover is limited to devices with a real pointer so the
+   effect doesn't stick after a tap; touch gets it on press instead. */
+.nav-link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-link-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--nav-link-line, 2px);
+  border-radius: 9999px;
+  background: linear-gradient(to left, #47c7f0, #95acd8);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:active .nav-link-label,
+.nav-link[data-selected] .nav-link-label,
+.nav-link:focus-visible .nav-link-label {
+  transform: translateX(var(--nav-link-nudge, 0));
+}
+
+.nav-link:active .nav-link-label::after,
+.nav-link[data-selected] .nav-link-label::after,
+.nav-link:focus-visible .nav-link-label::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .nav-link:hover .nav-link-label {
+    transform: translateX(var(--nav-link-nudge, 0));
+  }
+
+  .nav-link:hover .nav-link-label::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link .nav-link-label {
+    transform: none !important;
+  }
+
+  .nav-link-label,
+  .nav-link-label::after {
+    transition: none;
+  }
+}
